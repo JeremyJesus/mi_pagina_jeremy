@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeremy · motivación computación</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0b1622 0%, #1a2a3a 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .dark-card {
+            max-width: 950px;  /* un pelín más ancho para el texto extenso */
+            width: 100%;
+            background: #1e2a3a;
+            backdrop-filter: blur(4px);
+            border-radius: 48px 48px 40px 40px;
+            box-shadow: 0 30px 45px -15px #03080e, 
+                        0 8px 20px rgba(0, 15, 30, 0.8),
+                        inset 0 1px 2px rgba(90, 160, 255, 0.2);
+            padding: 2.2rem 2rem 2.5rem 2rem;
+            border: 1px solid #2e4155;
+            transition: all 0.2s ease;
+        }
+
+        .intro-superior {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .foto-area {
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .foto-area::after {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            right: -8px;
+            bottom: -8px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3a6ea5, #1c3f5c);
+            opacity: 0.5;
+            z-index: -1;
+        }
+
+        .foto-perfil {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid #2e4b6b;
+            box-shadow: 0 15px 30px rgba(0, 30, 60, 0.8);
+            background: #2c4055;
+            display: block;
+        }
+
+        .nombre-rapido h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: #e3f0ff;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+            margin-bottom: 0.2rem;
+            text-shadow: 0 2px 5px #0a1a2c;
+        }
+
+        .nombre-rapido .badge-genero {
+            display: inline-block;
+            background: #1f3b54;
+            padding: 0.4rem 1.5rem;
+            border-radius: 40px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #b6d6ff;
+            border: 1px solid #346792;
+            box-shadow: inset 0 1px 3px rgba(70, 150, 240, 0.3);
+            margin-top: 8px;
+        }
+
+        .lugar-destacado {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            color: #aac4e0;
+            font-weight: 400;
+            background: rgba(25, 50, 75, 0.6);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            width: fit-content;
+            backdrop-filter: blur(2px);
+            border: 1px solid #2d577b;
+        }
+
+        .separator-cute {
+            height: 3px;
+            background: linear-gradient(to right, #1c3f5e, #3d7bb3, #1c3f5e);
+            width: 100%;
+            margin: 1.8rem 0 2rem 0;
+            border-radius: 10px;
+        }
+
+        .datos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 1.2rem 1.8rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .dato-item {
+            background: #1e3142;
+            border-radius: 28px;
+            padding: 1rem 1.5rem;
+            box-shadow: 0 6px 0 #0f1e2c, 0 8px 18px -6px #03080e;
+            border: 1px solid #2d4a67;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            transition: transform 0.1s ease, box-shadow 0.1s, border-color 0.1s;
+        }
+
+        .dato-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 0 #142b3b, 0 12px 22px -8px #000c14;
+            border-color: #3f78b0;
+        }
+
+        .dato-icono {
+            font-size: 1.9rem;
+            line-height: 1;
+            background: #203b52;
+            width: 42px;
+            height: 42px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #8fc5ff;
+            border: 2px solid #2d577b;
+        }
+
+        .dato-contenido {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dato-etiqueta {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #7d9fc7;
+            font-weight: 500;
+        }
+
+        .dato-valor {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: #deedff;
+            line-height: 1.3;
+        }
+
+        .dato-valor small {
+            font-weight: 400;
+            font-size: 0.9rem;
+            color: #a5c4e5;
+        }
+
+        /* --- CUADRO DE MOTIVACIÓN ACTUALIZADO (con ENSAYO-MOTIVACION) --- */
+        .motivation-box {
+            background: #142837;
+            border-radius: 38px 38px 38px 12px;
+            padding: 2rem 2.2rem;
+            margin-top: 1.8rem;
+            border: 2px solid #2b5377;
+            box-shadow: 0 15px 0 #0a1e2d, 0 20px 25px -10px #010b13;
+            transition: all 0.15s;
+        }
+
+        .motivation-box:hover {
+            box-shadow: 0 12px 0 #102b3b, 0 22px 28px -8px #020e17;
+            border-color: #3e7bb3;
+        }
+
+        .motivation-header {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 1rem;
+        }
+
+        .motivation-header span {
+            font-size: 2rem;
+            filter: drop-shadow(0 0 4px #4783c0);
+        }
+
+        .motivation-header h3 {
+            font-size: 1.7rem;
+            font-weight: 650;
+            color: #c3deff;
+            letter-spacing: -0.3px;
+            border-bottom: 3px dotted #2f618b;
+            padding-bottom: 4px;
+        }
+        .ensayo-titulo {
+            display: inline-block;
+            background: #1f405e;
+            color: #b3dcff;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            padding: 0.3rem 1.2rem;
+            border-radius: 30px;
+            margin-bottom: 1rem;
+            border: 1px solid #3e7bb3;
+            text-transform: lowercase;
+            box-shadow: inset 0 1px 3px #2b5f8a;
+        }
+
+        .motivation-text {
+            font-size: 1.1rem;  /* ligeramente más pequeño para comodidad de lectura */
+            line-height: 1.6;
+            color: #d1e3fa;
+            background: rgba(15, 40, 60, 0.7);
+            padding: 1.5rem 1.8rem;
+            border-radius: 22px;
+            border: 2px dashed #2f618b;
+            font-weight: 400;
+            backdrop-filter: blur(2px);
+            text-align: justify;
+        }
+
+        .motivation-text p {
+            margin-bottom: 1rem;
+        }
+
+        .motivation-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* footer con estilo nocturno */
+        .footer-note {
+            margin-top: 1.5rem;
+            text-align: right;
+            font-size: 0.9rem;
+            color: #6b91b5;
+            font-style: italic;
+            padding-right: 0.5rem;
+            border-top: 1px dashed #2b4e6e;
+            padding-top: 1rem;
+        }
+
+        /* responsive */
+        @media (max-width: 650px) {
+            .intro-superior {
+                justify-content: center;
+                text-align: center;
+                gap: 1.5rem;
+            }
+            .nombre-rapido h1 {
+                font-size: 2rem;
+            }
+            .lugar-destacado {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .foto-perfil {
+                width: 170px;
+                height: 170px;
+            }
+            .motivation-text {
+                font-size: 1rem;
+                padding: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .foto-perfil {
+                width: 150px;
+                height: 150px;
+            }
+        }
+
+        .dark-card::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 10%;
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, #2369a055 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: -1;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="dark-card">
+
+        <!-- Bloque superior con foto -->
+        <div class="intro-superior">
+            <div class="foto-area">
+                <!-- CAMBIA "mi-foto.jpg" por el nombre real de tu imagen -->
+                <img src="mi-foto/foto_1.jpg" alt="Foto de Jeremy" class="foto-perfil" onerror="this.src='https://via.placeholder.com/200x200/1e3a5a/9ac7ff?text=+Jeremy+'">
+            </div>
+            <div class="nombre-rapido">
+                <h1>Jeremy Jesus Yampa Siñani</h1>
+                <div class="badge-genero">masculino · él</div>
+                <div class="lugar-destacado">
+                    <span style="font-size:1.4rem;">🌃</span> Sucre · Bolivia
+                </div>
+            </div>
+        </div>
+
+        <!-- Grid con todos los datos personales -->
+        <div class="datos-grid">
+            <div class="dato-item">
+                <div class="dato-icono">🌙</div>
+                <div class="dato-contenido">
+                    <span class="dato-etiqueta">nacimiento</span>
+                    <span class="dato-valor">Oropeza, Sucre</span>
+                </div>
+            </div>
+            <div class="dato-item">
+                <div class="dato-icono">📍</div>
+                <div class="dato-contenido">
+                    <span class="dato-etiqueta">vivo ahora</span>
+                    <span class="dato-valor">Sucre · Bolivia</span>
+                </div>
+            </div>
+            <div class="dato-item">
+                <div class="dato-icono">👩‍🏫</div>
+                <div class="dato-contenido">
+                    <span class="dato-etiqueta">tutor(a)</span>
+                    <span class="dato-valor">Jhamina Nadir Siñani Duran</span>
+                </div>
+            </div>
+            <div class="dato-item">
+                <div class="dato-icono">📱</div>
+                <div class="dato-contenido">
+                    <span class="dato-etiqueta">celular</span>
+                    <span class="dato-valor">71169843</span>
+                </div>
+            </div>
+            <div class="dato-item">
+                <div class="dato-icono">🗣️</div>
+                <div class="dato-contenido">
+                    <span class="dato-etiqueta">idiomas</span>
+                    <span class="dato-valor">Español <small>(nativo)</small></span>
+                </div>
+            </div>
+            <div class="dato-item">
+                <div class="dato-icono">📘</div>
+                <div class="dato-contenido">
+                    <span class="dato-etiqueta">estudios</span>
+                    <span class="dato-valor">Valentin Abecia · Maria Josefa Mujia</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="separator-cute"></div>
+
+        <!-- CUADRO DE MOTIVACIÓN COMPLETAMENTE RENOVADO -->
+        <div class="motivation-box">
+            <div class="motivation-header">
+                <span>💡</span>
+                <h3>mi motivación</h3>
+                <span>🌌</span>
+            </div>
+            
+            <!-- NUEVO: Título "ensayo-motivacion" según lo pedido -->
+            <div class="ensayo-titulo">📄 ensayo-motivacion</div>
+            
+            <!-- NUEVO TEXTO COMPLETO (exactamente como lo solicitaste) -->
+            <div class="motivation-text">
+                <p>Estudiar ingeniería en ciencias de la computación es una decisión estratégica en la actualidad, ya que vivimos en una era dominada por la tecnología. La transformación digital impacta todos los ámbitos, desde la educación hasta la economía. Empresas como Google, Microsoft y Apple muestran cómo el conocimiento en computación impulsa la innovación y el crecimiento global.</p>
+                
+                <p>Esta carrera ofrece alta demanda laboral y múltiples oportunidades, tanto en desarrollo de software como en inteligencia artificial y ciberseguridad. Además, fomenta el pensamiento lógico, la creatividad y la capacidad de resolver problemas complejos.</p>
+                
+                <p>En un mundo cada vez más digital, estudiar esta ingeniería no solo garantiza estabilidad profesional, sino también la posibilidad de contribuir al avance tecnológico y social.</p>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            ⚡ código y futuro · Jeremy
+        </div>
+    </div>
+</body>
+</html>
